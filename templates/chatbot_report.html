@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Interview Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-50 min-h-screen">
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                Chatbot Interview Report
+            </h1>
+            <a href="/candidate_dashboard" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-200">
+                Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-6">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Quick Assessment Results</h2>
+                <p class="text-gray-600">Technical MCQ Interview</p>
+            </div>
+            
+            <div class="flex justify-center mb-8">
+                <div class="bg-gradient-to-r from-green-500 to-teal-500 rounded-xl p-8 text-white text-center w-64">
+                    <h3 class="text-lg font-semibold mb-2">Final Score</h3>
+                    <p class="text-6xl font-bold">{{ score|round(1) }}%</p>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 mb-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Feedback</h3>
+                <p class="text-gray-700">{{ feedback }}</p>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Question Review</h3>
+            
+            <div class="space-y-4">
+                {% for q in questions %}
+                <div class="border-l-4 {% if q.is_correct %}border-green-500{% else %}border-red-500{% endif %} pl-4 py-3">
+                    <h4 class="font-semibold text-gray-800 mb-2">Question {{ q.question_number }}: {{ q.question_text }}</h4>
+                    
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <div class="{% if q.correct_option == 'A' %}bg-green-100 border border-green-500{% else %}bg-gray-50{% endif %} p-2 rounded">
+                            <span class="font-semibold">A.</span> {{ q.option_a }}
+                        </div>
+                        <div class="{% if q.correct_option == 'B' %}bg-green-100 border border-green-500{% else %}bg-gray-50{% endif %} p-2 rounded">
+                            <span class="font-semibold">B.</span> {{ q.option_b }}
+                        </div>
+                        <div class="{% if q.correct_option == 'C' %}bg-green-100 border border-green-500{% else %}bg-gray-50{% endif %} p-2 rounded">
+                            <span class="font-semibold">C.</span> {{ q.option_c }}
+                        </div>
+                        <div class="{% if q.correct_option == 'D' %}bg-green-100 border border-green-500{% else %}bg-gray-50{% endif %} p-2 rounded">
+                            <span class="font-semibold">D.</span> {{ q.option_d }}
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 text-sm">
+                        <span class="text-gray-600">Your Answer: <span class="font-semibold">{{ q.selected_option }}</span></span>
+                        <span class="text-gray-600">Correct Answer: <span class="font-semibold text-green-600">{{ q.correct_option }}</span></span>
+                        {% if q.is_correct %}
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full font-semibold">✓ Correct</span>
+                        {% else %}
+                        <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full font-semibold">✗ Incorrect</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="flex justify-center mt-6">
+            <a href="/chatbot" 
+                class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-200">
+                Take Another Assessment
+            </a>
+        </div>
+    </div>
+</body>
+</html>

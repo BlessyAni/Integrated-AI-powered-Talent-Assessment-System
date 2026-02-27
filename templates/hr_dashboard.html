@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-50 min-h-screen">
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                Interview System - HR Portal
+            </h1>
+            <div class="flex items-center gap-4">
+                <span class="text-gray-700">Welcome, {{ name }}</span>
+                <a href="/logout" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition duration-200">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <h2 class="text-3xl font-bold mb-8 text-gray-800">HR Dashboard</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-gradient-to-r from-blue-500 to-indigo-500 rounded-2xl shadow-lg p-6 text-white">
+                <h3 class="text-lg font-semibold mb-2">Total Candidates</h3>
+                <p class="text-4xl font-bold">{{ total_candidates }}</p>
+            </div>
+            
+            <div class="bg-gradient-to-r from-green-500 to-teal-500 rounded-2xl shadow-lg p-6 text-white">
+                <h3 class="text-lg font-semibold mb-2">Completed Interviews</h3>
+                <p class="text-4xl font-bold">{{ completed_interviews }}</p>
+            </div>
+            
+            <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl shadow-lg p-6 text-white">
+                <h3 class="text-lg font-semibold mb-2">Pending Interviews</h3>
+                <p class="text-4xl font-bold">{{ pending_interviews }}</p>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+            <h3 class="text-2xl font-bold mb-6 text-gray-800">All Candidates</h3>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b-2 border-gray-200">
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Name</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Email</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Skills</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Interviews</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for candidate in candidates %}
+                        <tr class="border-b border-gray-100 hover:bg-gray-50 transition duration-200">
+                            <td class="py-3 px-4">{{ candidate.name }}</td>
+                            <td class="py-3 px-4">{{ candidate.email }}</td>
+                            <td class="py-3 px-4">{{ candidate.skills }}</td>
+                            <td class="py-3 px-4">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
+                                    {{ candidate.interview_count }} interviews
+                                </span>
+                            </td>
+                            <td class="py-3 px-4">
+                                <a href="/view_candidate/{{ candidate.id }}" 
+                                   class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:from-blue-700 hover:to-indigo-700 transition duration-200">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

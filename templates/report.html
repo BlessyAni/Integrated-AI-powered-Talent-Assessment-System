@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-50 min-h-screen">
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                Interview Report
+            </h1>
+            {% if is_hr %}
+            <a href="/hr_dashboard" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-200">
+                Back to HR Dashboard
+            </a>
+            {% else %}
+            <a href="/candidate_dashboard" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-200">
+                Back to Dashboard
+            </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-6">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Interview Performance Report</h2>
+                <p class="text-gray-600">Position: {{ position }} | Date: {{ date }}</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-r from-blue-500 to-indigo-500 rounded-xl p-6 text-white text-center">
+                    <h3 class="text-lg font-semibold mb-2">Total Score</h3>
+                    <p class="text-5xl font-bold">{{ total_score }}%</p>
+                </div>
+                
+                <div class="bg-gradient-to-r from-green-500 to-teal-500 rounded-xl p-6 text-white text-center">
+                    <h3 class="text-lg font-semibold mb-2">Questions Answered</h3>
+                    <p class="text-5xl font-bold">{{ questions_answered }}</p>
+                </div>
+                
+                <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl p-6 text-white text-center">
+                    <h3 class="text-lg font-semibold mb-2">Interview Mode</h3>
+                    <p class="text-2xl font-bold mt-4">{{ interview_mode }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h3 class="text-2xl font-bold text-green-600 mb-4">Strengths</h3>
+                <ul class="space-y-2">
+                    {% for strength in strengths %}
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-500 font-bold">✓</span>
+                        <span class="text-gray-700">{{ strength }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h3 class="text-2xl font-bold text-orange-600 mb-4">Areas for Improvement</h3>
+                <ul class="space-y-2">
+                    {% for weakness in weaknesses %}
+                    <li class="flex items-start gap-2">
+                        <span class="text-orange-500 font-bold">→</span>
+                        <span class="text-gray-700">{{ weakness }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Summary</h3>
+            <p class="text-gray-700 leading-relaxed">{{ summary }}</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Question-wise Feedback</h3>
+            <div class="space-y-4">
+                {% for qa in question_answers %}
+                <div class="border-l-4 border-blue-500 pl-4 py-2">
+                    <h4 class="font-semibold text-gray-800 mb-2">Question {{ loop.index }}: {{ qa.question }}</h4>
+                    <p class="text-gray-600 mb-2"><span class="font-semibold">Your Answer:</span> {{ qa.answer }}</p>
+                    <p class="text-gray-600 mb-2"><span class="font-semibold">Score:</span> {{ qa.score }}/10</p>
+                    <p class="text-gray-600"><span class="font-semibold">Feedback:</span> {{ qa.feedback }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="flex justify-center gap-4">
+            <button onclick="downloadPDF()" 
+                class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-200">
+                Download PDF Report
+            </button>
+            <a href="/history" 
+                class="bg-gradient-to-r from-green-600 to-teal-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-green-700 hover:to-teal-700 transition duration-200">
+                View All Reports
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            window.location.href = '/download_report/{{ interview_id }}';
+        }
+    </script>
+</body>
+</html>

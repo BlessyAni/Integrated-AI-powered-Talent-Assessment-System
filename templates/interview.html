@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-50 min-h-screen">
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                Interview in Progress
+            </h1>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <div class="mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold text-gray-800">Question <span id="questionNumber">1</span> of 10</h2>
+                    <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-lg font-semibold">
+                        Position: {{ position }}
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progressBar" class="bg-gradient-to-r from-blue-600 to-indigo-600 h-3 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Question:</h3>
+                <p id="questionText" class="text-gray-700 text-lg">{{ question }}</p>
+            </div>
+            
+            <div class="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4">
+                <p class="text-gray-700"><span class="font-semibold">Answer Mode:</span> {{ answer_mode }}</p>
+            </div>
+            
+            <div id="textAnswer" class="hidden mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Your Answer:</h3>
+                <textarea id="textAnswerInput" rows="6" 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+                    placeholder="Type your answer here..."></textarea>
+            </div>
+            
+            <div id="audioAnswer" class="hidden mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Audio Recording:</h3>
+                <div class="flex items-center gap-4">
+                    <button id="audioRecordBtn" onclick="startAudioRecording()" 
+                        class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-6 py-3 rounded-lg font-semibold hover:from-red-600 hover:to-pink-600 transition duration-200">
+                        Start Recording
+                    </button>
+                    <div id="audioTimer" class="text-gray-700 font-semibold hidden">00:00</div>
+                </div>
+                <audio id="audioPlayback" controls class="w-full mt-4 hidden"></audio>
+            </div>
+            
+            <div id="videoAnswer" class="hidden mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Video Recording:</h3>
+                <video id="videoPreview" class="w-full rounded-lg mb-4 bg-gray-900" autoplay muted></video>
+                <div class="flex items-center gap-4">
+                    <button id="videoRecordBtn" onclick="startVideoRecording()" 
+                        class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-6 py-3 rounded-lg font-semibold hover:from-red-600 hover:to-pink-600 transition duration-200">
+                        Start Recording
+                    </button>
+                    <button id="stopCameraBtn" onclick="stopCamera()" 
+                        class="bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-600 transition duration-200">
+                        Stop Camera
+                    </button>
+                    <div id="videoTimer" class="text-gray-700 font-semibold hidden">00:00</div>
+                </div>
+            </div>
+            
+            <div class="flex justify-between items-center mt-8">
+                <button onclick="skipQuestion()" class="text-gray-600 hover:text-gray-800 font-semibold transition duration-200">
+                    Skip Question
+                </button>
+                <button onclick="submitAnswer()" 
+                    class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-200">
+                    Next Question
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="loadingModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 text-center">
+            <div class="spinner mx-auto mb-4"></div>
+            <p class="text-gray-700 font-semibold">Loading next question...</p>
+            <p class="text-gray-600 text-sm mt-2">Please wait a few seconds</p>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        const answerMode = "{{ answer_mode }}";
+        
+        window.onload = function() {
+            initializeMode(answerMode);
+            
+            if (answerMode === 'text') {
+                document.getElementById('textAnswer').classList.remove('hidden');
+            } else if (answerMode === 'audio') {
+                document.getElementById('audioAnswer').classList.remove('hidden');
+            } else if (answerMode === 'video') {
+                document.getElementById('videoAnswer').classList.remove('hidden');
+            }
+        };
+    </script>
+</body>
+</html>

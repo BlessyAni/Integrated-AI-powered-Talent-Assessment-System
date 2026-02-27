@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview History</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-50 min-h-screen">
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                Interview System
+            </h1>
+            <div class="flex items-center gap-4">
+                <a href="/candidate_dashboard" class="text-gray-700 hover:text-blue-600 font-semibold transition duration-200">
+                    Dashboard
+                </a>
+                <span class="text-gray-700">{{ name }}</span>
+                <a href="/logout" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition duration-200">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <h2 class="text-3xl font-bold mb-8 text-gray-800">Interview History</h2>
+        
+        <div class="mb-8">
+            <h3 class="text-2xl font-bold mb-4 text-gray-800">Full Interviews</h3>
+            
+            {% if full_interviews %}
+            <div class="grid grid-cols-1 gap-4">
+                {% for interview in full_interviews %}
+                <div class="bg-white rounded-2xl shadow-lg p-6 transform transition-all hover:scale-105 duration-300">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800">{{ interview.position }}</h4>
+                            <p class="text-gray-600">{{ interview.role }}</p>
+                            <p class="text-sm text-gray-500 mt-1">{{ interview.created_at }}</p>
+                        </div>
+                        <div class="text-right">
+                            {% if interview.status == 'completed' %}
+                            <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full font-semibold mb-2">
+                                Completed
+                            </div>
+                            {% if interview.total_score is not none %}
+                            <div class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                                {{ interview.total_score|round(1) }}%
+                            </div>
+                            {% else %}
+                            <div class="text-lg text-gray-600">
+                                Score pending
+                            </div>
+                            {% endif %}
+                            {% else %}
+                            <div class="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full font-semibold">
+                                Pending
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-3">
+                        {% if interview.status == 'completed' %}
+                        <a href="/view_interview_report/{{ interview.id }}" 
+                           class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-200">
+                            View Report
+                        </a>
+                        <a href="/download_report/{{ interview.id }}" 
+                           class="bg-gradient-to-r from-green-600 to-teal-600 text-white px-6 py-2 rounded-lg font-semibold hover:from-green-700 hover:to-teal-700 transition duration-200">
+                            Download PDF
+                        </a>
+                        {% else %}
+                        <button disabled
+                           class="bg-gray-300 text-gray-600 px-6 py-2 rounded-lg font-semibold cursor-not-allowed">
+                            Report Not Available
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                <p class="text-gray-600">No full interviews completed yet.</p>
+                <a href="/interview_setup" class="inline-block mt-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-200">
+                    Start Your First Interview
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <h3 class="text-2xl font-bold mb-4 text-gray-800">Chatbot Interviews</h3>
+            
+            {% if chatbot_interviews %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {% for interview in chatbot_interviews %}
+                <div class="bg-white rounded-2xl shadow-lg p-6 transform transition-all hover:scale-105 duration-300">
+                    <div class="flex items-center justify-center w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full mb-4 mx-auto">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-center text-gray-800 mb-2">Quick Assessment</h4>
+                    {% if interview.total_score is not none %}
+                    <p class="text-center text-3xl font-bold bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent mb-3">
+                        {{ interview.total_score|round(1) }}%
+                    </p>
+                    {% else %}
+                    <p class="text-center text-lg text-gray-600 mb-3">
+                        Score pending
+                    </p>
+                    {% endif %}
+                    <p class="text-center text-sm text-gray-500 mb-4">{{ interview.created_at }}</p>
+                    <div class="text-center">
+                            {% if interview.total_score is not none %}
+                            <a href="/view_chatbot_report/{{ interview.id }}" 
+                               class="bg-gradient-to-r from-green-600 to-teal-600 text-white px-4 py-2 rounded-lg font-semibold text-sm hover:from-green-700 hover:to-teal-700 transition duration-200">
+                                View Details
+                            </a>
+                            {% else %}
+                            <button disabled
+                               class="bg-gray-300 text-gray-600 px-4 py-2 rounded-lg font-semibold text-sm cursor-not-allowed"
+                               title="Your interview is not completed and the report is not available">
+                                View Details
+                            </button>
+                            {% endif %}
+                        </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                <p class="text-gray-600">No chatbot interviews completed yet.</p>
+                <a href="/chatbot" class="inline-block mt-4 bg-gradient-to-r from-green-600 to-teal-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-green-700 hover:to-teal-700 transition duration-200">
+                    Start Quick Assessment
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
